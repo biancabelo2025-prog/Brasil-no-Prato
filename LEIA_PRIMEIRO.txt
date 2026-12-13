@@ -1,0 +1,6 @@
+Envie BrasilNoPratoAndroid.zip para a raiz do repositório GitHub.
+Depois crie um arquivo novo com o caminho .github/workflows/android-apk.yml
+e cole o conteúdo de ANDROID_APK_WORKFLOW.txt.
+Faça commit. A automação compila o APK na nuvem e publica em Actions > execução > Artifacts.
+Não envie este ZIP externo inteiro como se fosse o projeto extraído; envie o arquivo interno
+BrasilNoPratoAndroid.zip para a raiz e crie o workflow conforme indicado.
