@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5ead7">
+<title>Brasil no Prato — Protótipo de Cozinha</title>
+<style>
+:root{--cream:#f7efdf;--paper:#fffaf0;--ink:#49382b;--muted:#887765;--green:#78966b;--green2:#dce8d3;--orange:#e8a45d;--pink:#e7a6a0;--line:#e8dac5;--shadow:0 8px 24px #684b2818}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+.app{max-width:900px;margin:auto;min-height:100dvh;padding:12px 12px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:15px;background:#e4efd9;display:grid;place-items:center;font-size:25px}
+h1{font-size:19px;line-height:1.1;margin:0}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.money{background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
+.tab{background:#eee2ce;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:750;white-space:nowrap}
+.tab.active{background:var(--green);color:white}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.panel h2{font-size:16px;margin:0 0 5px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45}
+.kitchen{position:relative;min-height:410px;overflow:hidden;background:linear-gradient(180deg,#e8ddc9 0 16%,#d5b995 16% 19%,#e9d6b7 19% 72%,#b7a17f 72% 100%);border-radius:17px;border:1px solid #d3bea0}
+.window{position:absolute;top:25px;left:7%;width:27%;height:95px;border:8px solid #f9f0df;border-radius:9px;background:linear-gradient(#c8e4e4 0 60%,#a7c38e 60%);box-shadow:inset 0 0 0 2px #b9a78e}
+.shelf{position:absolute;top:135px;left:5%;width:90%;height:12px;background:#98734e;border-radius:5px;box-shadow:0 5px 0 #b38d64}
+.jar{position:absolute;top:91px;width:25px;height:39px;border-radius:7px 7px 4px 4px;background:#f0c88c;border:2px solid #b58e5d}
+.jar.j1{left:48%}.jar.j2{left:57%;background:#d7a7a0}.jar.j3{left:67%;background:#b9c995}
+.counter{position:absolute;left:4%;right:4%;bottom:23%;height:24%;background:linear-gradient(#c99c6b 0 12%,#a9784e 12%);border:4px solid #8e6948;border-radius:12px;box-shadow:0 10px 0 #886340}
+.counter:after{content:"";position:absolute;left:0;right:0;bottom:-48px;height:48px;background:#c28e5b;border-radius:0 0 7px 7px}
+.stove{position:absolute;right:8%;bottom:27%;width:27%;height:18%;background:#777b7b;border:5px solid #555d5b;border-radius:10px;z-index:2}
+.burner{position:absolute;width:37%;height:55%;border:4px solid #373d3b;border-radius:50%;top:18%;left:9%;background:#a4aaa5}
+.burner.b2{left:54%}
+.sink{position:absolute;left:10%;bottom:29%;width:23%;height:13%;background:#a9c4c4;border:5px solid #718b8b;border-radius:50% 50% 12px 12px;z-index:3}
+.items{position:absolute;inset:0;z-index:5}
+.food{position:absolute;min-width:60px;min-height:58px;display:grid;place-items:center;border-radius:15px;background:#fffaf0eF;border:2px solid #fff;box-shadow:0 5px 12px #553d241f;touch-action:none;user-select:none;cursor:grab;padding:4px}
+.food.selected{outline:3px solid var(--orange);transform:scale(1.04)}
+.food .emoji{font-size:29px;line-height:1.1}
+.food small{font-size:9px;font-weight:800;color:#6c5948}
+.food.chopped{background:#f5e2b7}
+.food.cooked{background:#dce8d3}
+.food.bowl{min-width:94px;min-height:76px;border-radius:18px 18px 35px 35px;background:#dce9df}
+.food.plate{min-width:105px;min-height:82px;border-radius:50%;background:#fff;border:6px solid #d9e4d4}
+#pot{right:9%;bottom:34%;z-index:6}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.action{flex:1 1 100px;background:#eee3d1;border-radius:12px;padding:11px 9px;font-size:12px;font-weight:800}
+.action.primary{background:var(--green);color:white}
+.action:disabled{opacity:.4}
+.selectedline{font-size:12px;font-weight:750;margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.stat{background:#f4ead9;border-radius:12px;padding:9px;text-align:center}
+.stat b{display:block;font-size:14px}.stat span{font-size:10px;color:var(--muted)}
+.marketgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.product{display:flex;align-items:center;gap:9px;background:#f5eddf;border:1px solid var(--line);padding:9px;border-radius:13px}
+.product .pemoji{font-size:27px}
+.product b{font-size:12px;display:block}.product small{font-size:10px;color:var(--muted)}
+.buy{margin-left:auto;background:var(--green);color:white;border-radius:9px;padding:7px 9px;font-weight:800;font-size:11px}
+.recipe{background:#f2e8d8;border-radius:13px;padding:11px;margin-top:8px;font-size:12px;line-height:1.5}
+.notice{font-size:11px;color:#6d8060;background:#eaf0e3;padding:9px 11px;border-radius:11px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:8px}
+.hidden{display:none!important}
+@media(min-width:700px){.layout{display:grid;grid-template-columns:1.35fr .8fr;gap:12px}.kitchen{min-height:510px}.side .panel{height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">🍲</div><div><h1>Brasil no Prato</h1><div class="sub">Protótipo de cozinha · versão demonstrativa</div></div></div>
+ <div class="money">💰 R$ <span id="money">80</span></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="kitchen">👩‍🍳 Cozinha</button>
+ <button class="tab" data-tab="market">🧺 Mercado</button>
+ <button class="tab" data-tab="book">📖 Caderno</button>
+</nav>
+<div id="kitchenView">
+ <div class="layout">
+  <section class="panel">
+   <h2>Minha cozinha</h2><div class="hint">Siga o guia abaixo para preparar seu primeiro prato. Você também pode explorar livremente.</div>
+   <div class="kitchen" id="kitchen">
+    <div class="window"></div><div class="shelf"></div><div class="jar j1"></div><div class="jar j2"></div><div class="jar j3"></div>
+    <div class="sink"></div><div class="counter"></div>
+    <div class="stove"><div class="burner"></div><div class="burner b2"></div></div>
+    <div class="items" id="items">
+      <div class="food" data-kind="potato" style="left:12%;top:58%"><span class="emoji">🥔</span><small>Batata</small></div>
+      <div class="food" data-kind="tomato" style="left:34%;top:57%"><span class="emoji">🍅</span><small>Tomate</small></div>
+      <div class="food" data-kind="onion" style="left:53%;top:57%"><span class="emoji">🧅</span><small>Cebola</small></div>
+      <div class="food" data-kind="carrot" style="left:73%;top:57%"><span class="emoji">🥕</span><small>Cenoura</small></div>
+      <div class="food bowl" data-kind="bowl" style="left:7%;top:29%"><span class="emoji">🥣</span><small>Tigela</small></div>
+      <div class="food plate" data-kind="plate" style="left:39%;top:29%"><span class="emoji">🍽️</span><small>Prato</small></div>
+      <div class="food" id="pot" data-kind="pot"><span class="emoji">🍲</span><small>Panela</small></div>
+    </div>
+   </div>
+   <div class="selectedline" id="selectedLabel">Nenhum objeto selecionado</div>
+   <div class="actions">
+    <button class="action" id="cut">🔪 Cortar</button>
+    <button class="action" id="mix">🥄 Misturar</button>
+    <button class="action" id="cook">🔥 Cozinhar</button>
+    <button class="action primary" id="serve">🍽️ Servir</button>
+    <button class="action" id="reset">↺ Reiniciar cozinha</button>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="ingredientCount">4</b><span>ingredientes</span></div>
+    <div class="stat"><b id="preparedCount">0</b><span>preparados</span></div>
+    <div class="stat"><b id="dishCount">0</b><span>pratos servidos</span></div>
+   </div>
+  </section>
+  <aside class="side">
+   <section class="panel">
+    <h2>🎯 Pequeno desafio</h2>
+    <div class="hint">Prepare uma mistura e sirva um prato. Experimente cortar ingredientes, colocá-los na tigela e cozinhar.</div>
+    <div class="recipe"><b>Primeiro prato — passo a passo</b><br>1. Toque em um ingrediente e em <b>Cortar</b>.<br>2. Repita com pelo menos dois ingredientes.<br>3. Arraste os ingredientes cortados para perto da tigela.<br>4. Selecione a tigela e toque em <b>Misturar</b>.<br>5. Selecione a panela e toque em <b>Cozinhar</b>.<br>6. Selecione o prato e toque em <b>Servir</b>.</div>
+    <div class="notice" id="message">Bem-vinda à cozinha! Escolha um ingrediente para começar.</div>
+   </section>
+   <section class="panel">
+    <h2>🧺 Ingredientes disponíveis</h2>
+    <div class="hint">Os itens comprados no mercado aparecem na bancada.</div>
+    <div id="inventoryList" class="recipe">Batata · Tomate · Cebola · Cenoura</div>
+   </section>
+  </aside>
+ </div>
+</div>
+<div id="marketView" class="hidden">
+ <section class="panel">
+  <h2>Mercadinho da viagem</h2><div class="hint">Compre ingredientes fictícios para testar o ciclo de compra e preparo.</div>
+  <div class="marketgrid" id="marketGrid"></div>
+  <div class="notice">Este mercado é demonstrativo: preços e produtos são fictícios e não representam valores reais.</div>
+ </section>
+</div>
+<div id="bookView" class="hidden">
+ <section class="panel">
+  <h2>📖 Caderno de descobertas</h2>
+  <div class="hint">Pratos preparados nesta sessão aparecem aqui.</div>
+  <div id="journal" class="recipe">Você ainda não serviu nenhum prato.</div>
+ </section>
+ <section class="panel">
+  <h2>Sobre este protótipo</h2>
+  <div class="hint">Esta é a versão Alfa demonstrativa 2D instalada em Android. Ela testa o fluxo básico de compra, preparo e serviço. Ainda não é a versão 3D Unity.</div>
+ </section>
+</div>
+<footer>Brasil no Prato · Protótipo demonstrativo local · progresso desta sessão</footer>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let money=80, selected=null, prepared=0, dishes=0, journal=[], bowlContents=[], potContents=[], cooked=false;
+const labels={potato:"Batata",tomato:"Tomate",onion:"Cebola",carrot:"Cenoura",bowl:"Tigela",plate:"Prato",pot:"Panela",pepper:"Pimentão",corn:"Milho",egg:"Ovo",cheese:"Queijo",milk:"Leite"};
+const emojis={potato:"🥔",tomato:"🍅",onion:"🧅",carrot:"🥕",pepper:"🫑",corn:"🌽",egg:"🥚",cheese:"🧀",milk:"🥛"};
+const market=[["pepper","Pimentão","🫑",7],["corn","Milho","🌽",6],["egg","Ovo","🥚",5],["cheese","Queijo","🧀",12],["milk","Leite","🥛",8],["tomato","Tomate","🍅",4],["carrot","Cenoura","🥕",4],["potato","Batata","🥔",5]];
+function msg(t){$("#message").textContent=t}
+function update(){
+ $("#money").textContent=money;$("#preparedCount").textContent=prepared;$("#dishCount").textContent=dishes;
+ $("#ingredientCount").textContent=$$(".food[data-kind]").filter(e=>!["bowl","plate","pot"].includes(e.dataset.kind)).length;
+ $("#selectedLabel").textContent=selected?`Selecionado: ${labels[selected.dataset.kind]||selected.dataset.kind}${selected.classList.contains("chopped")?" · cortado":""}${selected.classList.contains("cooked")?" · cozido":""}`:"Nenhum objeto selecionado";
+ $("#inventoryList").textContent=$$(".food").filter(e=>!["bowl","plate","pot"].includes(e.dataset.kind)).map(e=>labels[e.dataset.kind]||e.dataset.kind).join(" · ")||"Sem ingredientes";
+}
+function select(el){$$(".food").forEach(x=>x.classList.remove("selected"));selected=el;el.classList.add("selected");update()}
+function bindFood(el){
+ let start=null,moved=false;
+ el.addEventListener("pointerdown",e=>{select(el);start={x:e.clientX,y:e.clientY,left:el.offsetLeft,top:el.offsetTop};moved=false;el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;const box=$("#items").getBoundingClientRect();el.style.left=Math.max(0,Math.min(box.width-el.offsetWidth,start.left+dx))+"px";el.style.top=Math.max(0,Math.min(box.height-el.offsetHeight,start.top+dy))+"px"});
+ el.addEventListener("pointerup",()=>{start=null;if(moved)msg("Objeto reposicionado. Para misturar, deixe ingredientes cortados perto da tigela.");});
+ el.addEventListener("click",()=>select(el));
+}
+function bindAll(){$$(".food").forEach(bindFood)}
+bindAll();
+function requireSelection(){if(!selected){msg("Toque primeiro no objeto que deseja usar.");return false}return true}
+$("#cut").onclick=()=>{
+ if(!requireSelection())return;
+ if(["bowl","plate","pot"].includes(selected.dataset.kind)){msg("Para cortar, selecione batata, tomate, cebola, cenoura ou outro ingrediente.");return}
+ if(selected.classList.contains("chopped")){msg("Esse ingrediente já está cortado. Escolha outro ou continue.");return}
+ selected.classList.add("chopped");selected.querySelector(".emoji").textContent="🔪";selected.querySelector("small").textContent=(labels[selected.dataset.kind]||"Ingrediente")+" cortado";
+ prepared++;msg("Muito bem! Ingrediente cortado. Corte pelo menos mais um e arraste-os para perto da tigela.");update();
+};
+$("#mix").onclick=()=>{
+ if(!requireSelection())return;
+ if(selected.dataset.kind!=="bowl"){msg("Toque na TIGELA azul antes de misturar.");return}
+ if(bowlContents.length){msg("A tigela já tem uma mistura. Selecione a panela e toque em Cozinhar.");return}
+ const nearby=$$(".food").filter(e=>e!==selected&&!["bowl","plate","pot"].includes(e.dataset.kind)&&e.classList.contains("chopped")&&Math.abs(e.offsetLeft-selected.offsetLeft)<280&&Math.abs(e.offsetTop-selected.offsetTop)<210);
+ if(nearby.length<2){msg("A tigela precisa de pelo menos 2 ingredientes cortados. Arraste-os para perto dela.");return}
+ nearby.forEach(e=>{bowlContents.push(e.dataset.kind);e.remove()});
+ selected.classList.add("cooked");selected.querySelector(".emoji").textContent="🥣";selected.querySelector("small").textContent=`Mistura (${bowlContents.length})`;
+ prepared++;msg(`${bowlContents.length} ingredientes misturados! Agora selecione a PANELA e toque em Cozinhar.`);update();
+};
+$("#cook").onclick=()=>{
+ if(!requireSelection())return;
+ if(selected.dataset.kind!=="pot"){msg("Para cozinhar a mistura, toque na PANELA (ícone 🍲) e depois em Cozinhar.");return}
+ if(!bowlContents.length){msg("Ainda não há mistura. Corte pelo menos 2 ingredientes e misture-os na tigela primeiro.");return}
+ if(cooked){msg("Sua preparação já está aquecida. Selecione o prato e toque em Servir.");return}
+ potContents=bowlContents.slice();cooked=true;selected.classList.add("cooked");selected.querySelector("small").textContent="Preparação cozida";selected.querySelector(".emoji").textContent="🍲";
+ prepared++;msg("Preparação cozida com sucesso! Agora selecione o PRATO branco e toque em Servir.");update();
+};
+$("#serve").onclick=()=>{
+ if(!requireSelection())return;
+ if(selected.dataset.kind!=="plate"){msg("Para servir, toque no PRATO branco 🍽️ e depois no botão Servir.");return}
+ if(!cooked||!potContents.length){msg("Ainda não há prato pronto. Corte ingredientes, misture na tigela e cozinhe na panela.");return}
+ dishes++;const names=potContents.map(k=>labels[k]||k).join(", ");
+ journal.unshift(`Prato #${dishes} — ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · ${names} · cozido e servido`);
+ $("#journal").innerHTML=journal.map(x=>`<div style="padding:8px 0;border-bottom:1px solid #e8dac5">${x}</div>`).join("");
+ msg("Parabéns! Seu prato foi servido e registrado no Caderno de descobertas.");bowlContents=[];potContents=[];cooked=false;selected.classList.add("cooked");selected.querySelector("small").textContent="Prato servido";update();
+};
+function resetKitchen(){
+ $("#items").innerHTML=`<div class="food" data-kind="potato" style="left:12%;top:58%"><span class="emoji">🥔</span><small>Batata</small></div><div class="food" data-kind="tomato" style="left:34%;top:57%"><span class="emoji">🍅</span><small>Tomate</small></div><div class="food" data-kind="onion" style="left:53%;top:57%"><span class="emoji">🧅</span><small>Cebola</small></div><div class="food" data-kind="carrot" style="left:73%;top:57%"><span class="emoji">🥕</span><small>Cenoura</small></div><div class="food bowl" data-kind="bowl" style="left:7%;top:29%"><span class="emoji">🥣</span><small>Tigela</small></div><div class="food plate" data-kind="plate" style="left:39%;top:29%"><span class="emoji">🍽️</span><small>Prato</small></div><div class="food" id="pot" data-kind="pot" style="right:9%;bottom:34%"><span class="emoji">🍲</span><small>Panela</small></div>`;
+ selected=null;bowlContents=[];potContents=[];cooked=false;bindAll();msg("Cozinha reiniciada. Dinheiro e caderno foram mantidos.");update();
+}
+$("#reset").onclick=resetKitchen;
+function makeFood(kind,emoji,name){
+ const el=document.createElement("div");el.className="food";el.dataset.kind=kind;el.innerHTML=`<span class="emoji">${emoji}</span><small>${name}</small>`;
+ el.style.left=(8+Math.random()*72)+"%";el.style.top=(50+Math.random()*13)+"%";$("#items").append(el);bindFood(el);update();return el;
+}
+function renderMarket(){
+ $("#marketGrid").innerHTML=market.map(([id,n,em,price])=>`<div class="product"><span class="pemoji">${em}</span><div><b>${n}</b><small>R$ ${price}</small></div><button class="buy" data-buy="${id}">Comprar</button></div>`).join("");
+ $$("[data-buy]").forEach(btn=>btn.onclick=()=>{
+  const p=market.find(x=>x[0]===btn.dataset.buy);if(money<p[3]){msg("Dinheiro insuficiente.");return}
+  money-=p[3];makeFood(p[0],p[2],p[1]);msg(`${p[1]} comprado e colocado na bancada.`);update();
+ });
+}
+renderMarket();update();
+$$(".tab").forEach(b=>b.onclick=()=>{
+ $$(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ ["kitchen","market","book"].forEach(t=>$("#"+t+"View").classList.toggle("hidden",t!==b.dataset.tab));
+});
+})();
+</script>
+</body>
+</html>

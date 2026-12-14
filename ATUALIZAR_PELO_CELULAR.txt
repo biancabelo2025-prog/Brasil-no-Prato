@@ -1,0 +1,25 @@
+BRASIL NO PRATO v0.2 — ATUALIZAÇÃO DO PROTÓTIPO
+
+O que mudou:
+- Tutorial passo a passo mais claro.
+- Mistura exige dois ingredientes cortados perto da tigela.
+- Cozinhar só funciona depois de misturar e selecionar a panela.
+- Servir só funciona com prato selecionado e preparo cozido.
+- Evita registros de pratos vazios ou repetidos por toque no botão.
+- Texto do protótipo corrigido.
+
+ATUALIZAR PELO CELULAR:
+1. Extraia este pacote.
+2. Localize BrasilNoPratoAndroid_v0_2.zip.
+3. No GitHub, abra o repositório Brasil-no-Prato.
+4. Apague o arquivo antigo BrasilNoPratoAndroid.zip e envie o novo ZIP.
+5. O nome enviado precisa ser exatamente BrasilNoPratoAndroid.zip.
+6. Faça Commit changes.
+7. Abra Actions e aguarde Build Android APK ficar verde.
+8. Abra a execução concluída > Artifacts > Brasil-no-Prato-debug-APK.
+9. Baixe o ZIP do Artifact, extraia e instale app-debug.apk.
+10. Instale por cima do anterior se o Android oferecer a opção de atualizar. Não desinstale o antigo primeiro.
+
+IMPORTANTE:
+- Esta versão é demonstrativa 2D, não o jogo 3D Unity.
+- O pacote não contém APK pré-compilado. A compilação deve ser confirmada em Actions.
