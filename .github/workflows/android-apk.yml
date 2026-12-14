@@ -32,7 +32,7 @@ jobs:
 
       - name: Extrair projeto
         run: |
-          unzip -q BrasilNoPratoAndroid.zip -d extracted
+          unzip -q BrasilNoPratoAndroid_v0_2.zip -d extracted
           cp -a extracted/BrasilNoPratoAndroid/. .
 
       - name: Compilar APK
